@@ -10,7 +10,11 @@ app.get('/sobre', (req, res) => {
 });
 
 app.get('/funcionario/:nome/:cargo', (req, res) => {
-    res.send(req.params);
+    res.send(`
+        <h1>Olá ${req.params.nome} !</h1>
+        <p>Seu cargo é ${req.params.cargo}</p>
+        `
+    );
 });
 
 app.listen(8081, () => {
